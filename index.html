@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zodiac</title>
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100vw;
+        height: 100vh;
+      }
+      .sixty {
+        width: 100vw;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        height: 90vh;
+        padding-left: 1rem;
+      }
+
+      .sixty .cell {
+        width: 18.4vw;
+        height: 6vh;
+        padding: 0.2rem 0.5rem;
+      }
+
+      .emoji {
+        font-size: 2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sixty"></div>
+
+    <script>
+      const run = () => {
+        const sixty = document.querySelector(".sixty");
+
+        const elements = ["🌱", "🔥", "🌏", "🪙", "💧"];
+
+        const animals = [
+          "🐀",
+          "🐂",
+          "🐅",
+          "🐇",
+          "🐉",
+          "🐍",
+          "🐎",
+          "🐐",
+          "🐒",
+          "🐓",
+          "🐕",
+          "🐖",
+        ];
+
+        for (let i = 0; i < 60; i++) {
+          const el = document.createElement("div");
+          el.classList.add("cell");
+          sixty.appendChild(el);
+          const element = elements[Math.floor(i / 2) % 5];
+          const animal = animals[i % 12];
+          const date = new Date();
+          date.setMonth(1);
+          date.setDate(2);
+          date.setDate(date.getDate() + i);
+          const year = 2020 - 36 + i;
+          el.innerHTML = `<p><span class="emoji">${element} ${animal}</span>      (${date.toLocaleDateString("en-US", { month: "long", day: "numeric" })})     [${year}]</p>`;
+        }
+      };
+
+      window.onload = run;
+    </script>
+  </body>
+</html>

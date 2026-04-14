@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hexagrams</title>
+  </head>
+  <body>
+    <script>
+      const coinMethod = () => {
+        const hexes = [];
+
+        // const lineLookup = {
+        //     6:
+        // }
+
+        for (let i = 0; i < 10000; i++) {
+          const hex = [];
+          for (let j = 0; j < 6; j++) {
+            let n = 0;
+            for (let k = 0; k < 3; k++) {
+              const coin = Math.random() > 0.5 ? 3 : 2;
+              n += coin;
+            }
+            hex.push(n);
+          }
+          hexes.push(hex);
+        }
+
+        console.log("hexes", hexes);
+
+        const freqs = {};
+
+        for (const hex of hexes) {
+          const numChanging = hex.filter((x) => x === 6 || x === 9).length;
+          if (!freqs[numChanging]) freqs[numChanging] = 0;
+          freqs[numChanging]++;
+        }
+
+        console.log("Number of hexagrams with X changing lines", freqs);
+
+        return hexes;
+      };
+
+      const run = () => {
+        coinMethod();
+      };
+
+      window.onload = run;
+    </script>
+  </body>
+</html>

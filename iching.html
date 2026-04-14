@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>I Ching</title>
+
+    <style>
+      .iching {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .cell {
+        width: 12vw;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-size: 0.7rem;
+        text-align: center;
+        border: 1px solid black;
+      }
+
+      .legend {
+        margin-top: 3rem;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .trigram {
+        width: 22vw;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-size: 1rem;
+        text-align: center;
+        border: 1px solid black;
+        padding: 0.5rem;
+      }
+
+      .gram {
+        font-size: 2rem;
+      }
+
+      .gram-sm {
+        font-size: 1.4rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>I Ching Hexagrams</h2>
+    <div class="iching"></div>
+    <div class="legend"></div>
+    <script>
+      const run = () => {
+        const container = document.querySelector(".iching");
+        const legend = document.querySelector(".legend");
+        const firstHexUnicode = 19904;
+        const firstTriUnicode = 9776;
+        const hexagrams = [
+          {
+            number: 1,
+            name: "The Creative",
+            trigrams: ["Heaven", "Heaven"],
+            description: "Pure creative force, initiative, strength.",
+          },
+          {
+            number: 2,
+            name: "The Receptive",
+            trigrams: ["Earth", "Earth"],
+            description: "Yielding, support, devotion, receptivity.",
+          },
+          {
+            number: 3,
+            name: "Difficulty at the Beginning",
+            trigrams: ["Thunder", "Water"],
+            description: "Initial struggle, chaos, growth under pressure.",
+          },
+          {
+            number: 4,
+            name: "Youthful Folly",
+            trigrams: ["Water", "Mountain"],
+            description: "Inexperience, learning, discipline, guidance.",
+          },
+          {
+            number: 5,
+            name: "Waiting",
+            trigrams: ["Heaven", "Water"],
+            description: "Patience, preparation, trusting timing.",
+          },
+          {
+            number: 6,
+            name: "Conflict",
+            trigrams: ["Water", "Heaven"],
+            description: "Dispute, tension, caution in opposition.",
+          },
+          {
+            number: 7,
+            name: "The Army",
+            trigrams: ["Water", "Earth"],
+            description: "Discipline, collective effort, organized force.",
+          },
+          {
+            number: 8,
+            name: "Holding Together",
+            trigrams: ["Earth", "Water"],
+            description: "Union, loyalty, mutual support.",
+          },
+          {
+            number: 9,
+            name: "The Taming Power of the Small",
+            trigrams: ["Heaven", "Wind"],
+            description:
+              "Gentle restraint, small influences, gradual progress.",
+          },
+          {
+            number: 10,
+            name: "Treading",
+            trigrams: ["Lake", "Heaven"],
+            description:
+              "Careful conduct, correct behavior, walking with caution.",
+          },
+          {
+            number: 11,
+            name: "Peace",
+            trigrams: ["Heaven", "Earth"],
+            description: "Harmony, flourishing, balance between forces.",
+          },
+          {
+            number: 12,
+            name: "Standstill",
+            trigrams: ["Earth", "Heaven"],
+            description: "Obstruction, stagnation, blocked communication.",
+          },
+          {
+            number: 13,
+            name: "Fellowship with Men",
+            trigrams: ["Heaven", "Fire"],
+            description: "Community, shared purpose, cooperation.",
+          },
+          {
+            number: 14,
+            name: "Possession in Great Measure",
+            trigrams: ["Fire", "Heaven"],
+            description: "Abundance, great resources, responsible power.",
+          },
+          {
+            number: 15,
+            name: "Modesty",
+            trigrams: ["Mountain", "Earth"],
+            description: "Humility, balance, quiet strength.",
+          },
+          {
+            number: 16,
+            name: "Enthusiasm",
+            trigrams: ["Earth", "Thunder"],
+            description: "Motivation, readiness, inspired movement.",
+          },
+          {
+            number: 17,
+            name: "Following",
+            trigrams: ["Thunder", "Lake"],
+            description: "Adaptation, alignment, willing movement.",
+          },
+          {
+            number: 18,
+            name: "Work on What Has Been Spoiled",
+            trigrams: ["Wind", "Mountain"],
+            description: "Correction, repair, addressing decay.",
+          },
+          {
+            number: 19,
+            name: "Approach",
+            trigrams: ["Lake", "Earth"],
+            description: "Advancing, influence, drawing near.",
+          },
+          {
+            number: 20,
+            name: "Contemplation",
+            trigrams: ["Earth", "Wind"],
+            description: "Observation, reflection, perspective.",
+          },
+          {
+            number: 21,
+            name: "Biting Through",
+            trigrams: ["Thunder", "Fire"],
+            description: "Decisive action, justice, removing obstacles.",
+          },
+          {
+            number: 22,
+            name: "Grace",
+            trigrams: ["Fire", "Mountain"],
+            description: "Adornment, beauty, refinement.",
+          },
+          {
+            number: 23,
+            name: "Splitting Apart",
+            trigrams: ["Earth", "Mountain"],
+            description: "Erosion, breakdown, stripping away.",
+          },
+          {
+            number: 24,
+            name: "Return",
+            trigrams: ["Thunder", "Earth"],
+            description: "Turning back, renewal, a new cycle begins.",
+          },
+          {
+            number: 25,
+            name: "Innocence",
+            trigrams: ["Thunder", "Heaven"],
+            description: "Naturalness, sincerity, uncalculated action.",
+          },
+          {
+            number: 26,
+            name: "The Taming Power of the Great",
+            trigrams: ["Heaven", "Mountain"],
+            description: "Stored strength, restraint, disciplined power.",
+          },
+          {
+            number: 27,
+            name: "Nourishment",
+            trigrams: ["Thunder", "Mountain"],
+            description: "Feeding, sustaining, what one takes in.",
+          },
+          {
+            number: 28,
+            name: "Preponderance of the Great",
+            trigrams: ["Wind", "Lake"],
+            description: "Excess pressure, structural strain, critical burden.",
+          },
+          {
+            number: 29,
+            name: "The Abysmal",
+            trigrams: ["Water", "Water"],
+            description: "Danger, repeated risk, perseverance in difficulty.",
+          },
+          {
+            number: 30,
+            name: "The Clinging",
+            trigrams: ["Fire", "Fire"],
+            description: "Clarity, attachment, illumination.",
+          },
+          {
+            number: 31,
+            name: "Influence",
+            trigrams: ["Mountain", "Lake"],
+            description: "Attraction, mutual effect, courtship.",
+          },
+          {
+            number: 32,
+            name: "Duration",
+            trigrams: ["Wind", "Thunder"],
+            description: "Endurance, continuity, lasting commitment.",
+          },
+          {
+            number: 33,
+            name: "Retreat",
+            trigrams: ["Mountain", "Heaven"],
+            description: "Strategic withdrawal, preserving strength.",
+          },
+          {
+            number: 34,
+            name: "The Power of the Great",
+            trigrams: ["Heaven", "Thunder"],
+            description: "Great vigor, power requiring restraint.",
+          },
+          {
+            number: 35,
+            name: "Progress",
+            trigrams: ["Earth", "Fire"],
+            description: "Advancement, visibility, rising influence.",
+          },
+          {
+            number: 36,
+            name: "Darkening of the Light",
+            trigrams: ["Fire", "Earth"],
+            description: "Injury to clarity, concealment, inner resilience.",
+          },
+          {
+            number: 37,
+            name: "The Family",
+            trigrams: ["Fire", "Wind"],
+            description: "Household order, roles, relational structure.",
+          },
+          {
+            number: 38,
+            name: "Opposition",
+            trigrams: ["Lake", "Fire"],
+            description: "Difference, polarity, productive tension.",
+          },
+          {
+            number: 39,
+            name: "Obstruction",
+            trigrams: ["Mountain", "Water"],
+            description: "Difficulty, blockage, the need to regroup.",
+          },
+          {
+            number: 40,
+            name: "Deliverance",
+            trigrams: ["Water", "Thunder"],
+            description: "Release, relief, untangling tension.",
+          },
+          {
+            number: 41,
+            name: "Decrease",
+            trigrams: ["Lake", "Mountain"],
+            description: "Reduction, simplification, sacrifice.",
+          },
+          {
+            number: 42,
+            name: "Increase",
+            trigrams: ["Thunder", "Wind"],
+            description: "Growth, expansion, beneficial increase.",
+          },
+          {
+            number: 43,
+            name: "Breakthrough",
+            trigrams: ["Heaven", "Lake"],
+            description: "Resolution, declaration, decisive rupture.",
+          },
+          {
+            number: 44,
+            name: "Coming to Meet",
+            trigrams: ["Wind", "Heaven"],
+            description: "Encounter, sudden contact, caution with influence.",
+          },
+          {
+            number: 45,
+            name: "Gathering Together",
+            trigrams: ["Earth", "Lake"],
+            description: "Assembly, convergence, collective focus.",
+          },
+          {
+            number: 46,
+            name: "Pushing Upward",
+            trigrams: ["Wind", "Earth"],
+            description: "Gradual ascent, effort, upward growth.",
+          },
+          {
+            number: 47,
+            name: "Oppression",
+            trigrams: ["Water", "Lake"],
+            description: "Exhaustion, confinement, inward testing.",
+          },
+          {
+            number: 48,
+            name: "The Well",
+            trigrams: ["Wind", "Water"],
+            description: "Shared source, renewal, essential resources.",
+          },
+          {
+            number: 49,
+            name: "Revolution",
+            trigrams: ["Fire", "Lake"],
+            description: "Radical change, transformation, renewal of order.",
+          },
+          {
+            number: 50,
+            name: "The Cauldron",
+            trigrams: ["Wind", "Fire"],
+            description: "Cultural refinement, nourishment, transformation.",
+          },
+          {
+            number: 51,
+            name: "The Arousing",
+            trigrams: ["Thunder", "Thunder"],
+            description: "Shock, awakening, sudden movement.",
+          },
+          {
+            number: 52,
+            name: "Keeping Still",
+            trigrams: ["Mountain", "Mountain"],
+            description: "Stillness, stopping, inner quiet.",
+          },
+          {
+            number: 53,
+            name: "Development",
+            trigrams: ["Mountain", "Wind"],
+            description: "Gradual progress, maturation, steady advance.",
+          },
+          {
+            number: 54,
+            name: "The Marrying Maiden",
+            trigrams: ["Lake", "Thunder"],
+            description: "Secondary position, adaptation, imperfect union.",
+          },
+          {
+            number: 55,
+            name: "Abundance",
+            trigrams: ["Fire", "Thunder"],
+            description: "Fullness, peak moment, intensity.",
+          },
+          {
+            number: 56,
+            name: "The Wanderer",
+            trigrams: ["Mountain", "Fire"],
+            description:
+              "Travel, impermanence, careful conduct away from home.",
+          },
+          {
+            number: 57,
+            name: "The Gentle",
+            trigrams: ["Wind", "Wind"],
+            description: "Penetration, subtle influence, persistence.",
+          },
+          {
+            number: 58,
+            name: "The Joyous",
+            trigrams: ["Lake", "Lake"],
+            description: "Pleasure, openness, exchange, encouragement.",
+          },
+          {
+            number: 59,
+            name: "Dispersion",
+            trigrams: ["Water", "Wind"],
+            description:
+              "Dissolution, dispersing obstacles, loosening rigidity.",
+          },
+          {
+            number: 60,
+            name: "Limitation",
+            trigrams: ["Lake", "Water"],
+            description: "Boundaries, regulation, measured restraint.",
+          },
+          {
+            number: 61,
+            name: "Inner Truth",
+            trigrams: ["Lake", "Wind"],
+            description: "Sincerity, trust, deep alignment.",
+          },
+          {
+            number: 62,
+            name: "Preponderance of the Small",
+            trigrams: ["Mountain", "Thunder"],
+            description:
+              "Attention to detail, small matters outweighing great ones.",
+          },
+          {
+            number: 63,
+            name: "After Completion",
+            trigrams: ["Fire", "Water"],
+            description: "Completion, order achieved, vigilance still needed.",
+          },
+          {
+            number: 64,
+            name: "Before Completion",
+            trigrams: ["Water", "Fire"],
+            description: "Transition, incompletion, the final stretch.",
+          },
+        ];
+        const trigrams = [
+          {
+            name: "Qián",
+            symbol: "☰",
+            lines: [1, 1, 1],
+            element: "Heaven",
+            meaning: "Creative, strong, initiating",
+            color: "#111111",
+          }, // black / sky void
+          {
+            name: "Duì",
+            symbol: "☱",
+            lines: [1, 1, 0],
+            element: "Lake",
+            meaning: "Joyous, open, expressive",
+            color: "#66CCFF",
+          }, // bright water
+          {
+            name: "Lí",
+            symbol: "☲",
+            lines: [1, 0, 1],
+            element: "Fire",
+            meaning: "Clinging, clarity, illumination",
+            color: "#FF3B30",
+          }, // fire red
+          {
+            name: "Zhèn",
+            symbol: "☳",
+            lines: [1, 0, 0],
+            element: "Thunder",
+            meaning: "Arousing, movement, shock",
+            color: "#00C853",
+          }, // electric green
+          {
+            name: "Xùn",
+            symbol: "☴",
+            lines: [0, 1, 1],
+            element: "Wind",
+            meaning: "Gentle, penetrating, adaptable",
+            color: "#7E57C2",
+          }, // flowing purple
+          {
+            name: "Kǎn",
+            symbol: "☵",
+            lines: [0, 1, 0],
+            element: "Water",
+            meaning: "Abysmal, danger, depth",
+            // color: "#1E3A8A",
+            color: "#1122dd",
+          }, // deep blue
+          {
+            name: "Gèn",
+            symbol: "☶",
+            lines: [0, 0, 1],
+            element: "Mountain",
+            meaning: "Stillness, stopping, stability",
+            color: "#8D6E63",
+          }, // earth brown
+          {
+            name: "Kūn",
+            symbol: "☷",
+            lines: [0, 0, 0],
+            element: "Earth",
+            meaning: "Receptive, nurturing, yielding",
+            color: "#F2C94C",
+          }, // warm earth yellow
+        ];
+
+        // TESTING:
+        const triFreq = {};
+        hexagrams.forEach((hex) => {
+          const first = hex.trigrams[0];
+          const second = hex.trigrams[1];
+          if (!triFreq[first]) {
+            triFreq[first] = { first: 0, second: 0 };
+          }
+          if (!triFreq[second]) {
+            triFreq[second] = { first: 0, second: 0 };
+          }
+          triFreq[first].first++;
+          triFreq[second].second++;
+        });
+
+        console.log("tri freq", triFreq);
+
+        hexagrams.forEach((el) => {
+          const div = document.createElement("div");
+          div.classList.add("cell");
+          container.appendChild(div);
+
+          const title = document.createElement("div");
+          const gram = document.createElement("div");
+          gram.classList.add("gram");
+
+          const trigramsEl = document.createElement("div");
+          const desc = document.createElement("div");
+
+          title.innerText = `${el.number}: ${el.name}`;
+          //   trigrams.innerText = el.trigrams.join(",");
+          trigramsEl.innerHTML = el.trigrams
+            .map((t) => trigrams.find((x) => x.element === t))
+            .map(
+              (e) =>
+                `<span class="gram-sm" style="color: ${e.color}">${e.symbol}</span>`,
+            )
+            .join(",");
+          gram.innerText = String.fromCodePoint(
+            firstHexUnicode + el.number - 1,
+          );
+          // gram.innerText =
+
+          div.appendChild(gram);
+          div.appendChild(trigramsEl);
+          div.appendChild(title);
+        });
+
+        trigrams.forEach((el, idx) => {
+          const div = document.createElement("div");
+          div.classList.add("trigram");
+          legend.appendChild(div);
+
+          const title = document.createElement("div");
+          const gram = document.createElement("div");
+          gram.classList.add("gram");
+          const desc = document.createElement("div");
+
+          title.innerText = `${el.name} / ${el.element}`;
+          title.style.color = el.color;
+          gram.innerText = `${String.fromCodePoint(firstTriUnicode + idx)}`;
+          gram.style.color = el.color;
+
+          desc.innerText = el.meaning;
+
+          div.appendChild(gram);
+          div.appendChild(title);
+          div.appendChild(desc);
+        });
+      };
+
+      window.onload = run;
+    </script>
+  </body>
+</html>
